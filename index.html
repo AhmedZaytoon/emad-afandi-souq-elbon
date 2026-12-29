@@ -285,6 +285,29 @@ img { max-width:100%; }
 .sec-h h2 { margin:0; font-size:clamp(1.45rem,3vw,2rem); font-weight:900; color:var(--indigo-d); }
 .sec-h p { margin:6px 0 0; color:#4A4035; font-size:.95rem; }
 
+/* Prominent Rules & Interactive Card Guide */
+.rules-grid-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:18px; }
+.r-step { background:#fff; border:2px solid var(--indigo); border-top:5px solid var(--cc, var(--indigo)); border-radius:14px; padding:13px 14px; }
+.r-step-num { display:inline-flex; width:28px; height:28px; border-radius:50%; background:var(--cc, var(--indigo)); color:var(--cream); align-items:center; justify-content:center; font-weight:900; font-size:.9rem; margin-bottom:6px; }
+.r-step h3 { margin:0 0 4px; font-size:1rem; color:var(--indigo-d); }
+.r-step p { margin:0; font-size:.86rem; line-height:1.58; color:#2F281F; }
+.rules-actions-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; margin-bottom:16px; }
+.r-act { background:#fff; border:2px solid var(--ac, var(--indigo)); border-right:6px solid var(--ac, var(--indigo)); border-radius:14px; padding:11px; display:grid; grid-template-columns:82px 1fr; gap:11px; align-items:center; }
+.r-act-img { width:82px; height:82px; background:var(--burlap); border:1.5px solid var(--ac, var(--indigo)); border-radius:10px; padding:5px; display:flex; align-items:center; justify-content:center; }
+.r-act-img img { width:100%; height:100%; object-fit:contain; }
+.r-act-head { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:4px; }
+.r-act-head b { font-size:.98rem; color:var(--ac, var(--indigo-d)); }
+.r-act-pill { background:var(--ac, var(--indigo)); color:var(--cream); font-size:.7rem; font-weight:800; padding:2px 8px; border-radius:99px; }
+.r-act p { margin:0 0 5px; font-size:.82rem; line-height:1.5; color:#231F1A; font-weight:600; }
+.r-act-ex { background:#F4EBD6; border-radius:8px; padding:5px 8px; font-size:.77rem; line-height:1.45; color:#3A3025; }
+.r-act-ex b { color:var(--stamp); }
+.r-turn-box { background:linear-gradient(135deg,var(--indigo-d),var(--indigo)); color:var(--cream); border:2.5px solid var(--saffron); border-radius:16px; padding:15px 18px; line-height:1.75; font-size:.88rem; }
+.r-turn-box h3 { margin:0 0 6px; color:#FFE191; font-size:1.05rem; }
+.quick-rules-drawer { display:none; margin-bottom:12px; background:rgba(251,246,234,.97); color:var(--ink); border:2.5px solid var(--saffron); border-radius:14px; padding:12px 14px; font-size:.82rem; line-height:1.55; }
+.quick-rules-drawer.open { display:block; }
+.quick-rules-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; margin-top:8px; }
+.qr-it { background:#fff; border:1.5px solid var(--ac, var(--indigo)); border-right:4px solid var(--ac, var(--indigo)); border-radius:9px; padding:6px 8px; }
+
 /* Live Game Table */
 .table-wrap {
   background:radial-gradient(circle at 50% 35%, #234169 0%, #112238 100%);
@@ -385,6 +408,7 @@ footer { background:var(--indigo-d); color:var(--burlap); padding:26px 18px; tex
       <p>لعبة كروت تكتيكية وتجارة سريعة على ترابيزات <strong>كافيه عماد أفندي</strong>. اجمع سلالات البن الفاخرة من سوق مفتوح ٥ كروت، وقّع عقود التوريد لتصل لـ <strong>٢٠ قرش دهب</strong> قبل باقي التجّار… والعب كروت الميناء (جمرك · تحميصة سريعة · تثبيت السعر · مقايضة · قافلة) لتقلب الجيم!</p>
       <div class="cta-row">
         <a href="#play" class="btn btn-gold">▶ العب دلوقتي لايف</a>
+        <a href="#rules" class="btn btn-card">📖 ورقة الشرح ودليل الكروت</a>
         <a href="#gallery" class="btn btn-cop">🃏 استعرض الـ ٧٢ كارت والعملات</a>
         <button class="btn btn-ind" id="heroOpenBtn" type="button">📦 افتح شوال البن 3D</button>
       </div>
@@ -437,6 +461,76 @@ footer { background:var(--indigo-d); color:var(--burlap); padding:26px 18px; tex
   </div>
 </header>
 
+<section class="sec" id="rules">
+  <div class="sec-h">
+    <h2>📖 ورقة شرح «سوق البن» ودليل الكروت التفاعلية</h2>
+    <p>افهم اللعبة في ٦٠ ثانية قبل ما تبدأ الصفقة! شرح مبسّط لخطوات الدور + كل كارت حركة بمثال عملي</p>
+  </div>
+  <div class="rules-grid-steps">
+    <div class="r-step" style="--cc:var(--saffron)"><div class="r-step-num" style="color:var(--ink)">١</div><h3>الهدف: ٢٠ قرش دهب</h3><p>اجمع سلالات البن من السوق المفتوح عشان تقفّل عقود التوريد. أول تاجر يوصل <strong>٢٠ قرش دهب</strong> (أو الأعلى لما العقود تخلص) يكسب!</p></div>
+    <div class="r-step" style="--cc:var(--indigo)"><div class="r-step-num">٢</div><h3>في دورك: اسحب ٢ + حركة</h3><p>اسحب كرتين من <strong>السوق المفتوح</strong> (٥ كروت مكشوفة) أو من <strong>الرزمة المغلقة</strong>، واختيارياً العب <strong>كارت حركة ميناء واحد</strong>.</p></div>
+    <div class="r-step" style="--cc:var(--cardamom)"><div class="r-step-num">٣</div><h3>قفّل عقود التوريد</h3><p>لما تكمل السلالات المطلوبة لأي عقد مفتوح من الـ ٣ عقود، هيظهرلك زر أخضر <strong>«قفّل العقد!»</strong> — اضغطه وخُد القروش فوراً!</p></div>
+    <div class="r-step" style="--cc:var(--copper)"><div class="r-step-num">٤</div><h3>حد الإيد ٧ + جوكر الأفندي</h3><p>في نهاية دورك لازم إيدك تكون <strong>٧ كروت كحد أقصى</strong> (لو أكتر ارمي الزيادة). و<strong>جوكر الأفندي (×٤)</strong> ينفع بدل أي سلالة بن أو تحويجة!</p></div>
+  </div>
+  <div class="rules-actions-grid">
+    <div class="r-act" style="--ac:#9E3B2E">
+      <div class="r-act-img"><img src="assets/act_gomrok_1.jpg" alt="جمرك الميناء"></div>
+      <div>
+        <div class="r-act-head"><b>⚓ جمرك الميناء</b><span class="r-act-pill">٤ كروت · مناورة</span></div>
+        <p>بتسحب كارت <strong>عشوائي</strong> من إيد منافس. لو المنافس مفعّل «تثبيت السعر» الجمرك يرتدّ وتاخد بداله كارت من الرزمة.</p>
+        <div class="r-act-ex"><b>مثال:</b> منافسك قرب يقفّل عقد ٩ قروش؟ العب الجمرك وخطف منه كارت قبل دوره!</div>
+      </div>
+    </div>
+    <div class="r-act" style="--ac:#B5652E">
+      <div class="r-act-img"><img src="assets/act_tahmisa_1.jpg" alt="تحميصة سريعة"></div>
+      <div>
+        <div class="r-act-head"><b>🔥 تحميصة سريعة</b><span class="r-act-pill">٤ كروت · سرعة</span></div>
+        <p>تكسب <strong>+٢ سحبة إضافية فوراً</strong> في نفس دورك (إجمالي ٤ سحبات من السوق أو الرزمة في دور واحد).</p>
+        <div class="r-act-ex"><b>مثال:</b> السوق فيه ٢ يمني + تحويجة؟ العبها ولمّهم كلهم قبل ما غيرك يسحبهم!</div>
+      </div>
+    </div>
+    <div class="r-act" style="--ac:#1D3557">
+      <div class="r-act-img"><img src="assets/act_tasbeet_1.jpg" alt="تثبيت السعر"></div>
+      <div>
+        <div class="r-act-head"><b>🛡️ تثبيت السعر</b><span class="r-act-pill">٤ كروت · حماية</span></div>
+        <p>درع حماية يحمي كروت إيدك لحد دورك القادم — أي <strong>«جمرك الميناء»</strong> يترمى عليك يتصدّ وتحتفظ بكروتك!</p>
+        <div class="r-act-ex"><b>مثال:</b> معاك جوكر أو سلالات غالية وناقصك كارت واحد؟ فعّل الدرع عشان محدش يسرقه!</div>
+      </div>
+    </div>
+    <div class="r-act" style="--ac:#4B7A50">
+      <div class="r-act-img"><img src="assets/act_moqayda_1.jpg" alt="مقايضة التاجر"></div>
+      <div>
+        <div class="r-act-head"><b>🔄 مقايضة التاجر</b><span class="r-act-pill">٤ كروت · تبادل</span></div>
+        <p>بادل <strong>حتى كرتين من إيدك</strong> بـ <strong>كرتين من السوق المفتوح</strong> (اضغط الكارت ← اختر ٢ من إيدك و٢ من السوق ← اضغط «نفّذ المقايضة»).</p>
+        <div class="r-act-ex"><b>مثال:</b> معاك ٢ برازيلي زيادة والسوق فيه ٢ يمني؟ بدّلهم فوراً وقفّل العقد!</div>
+      </div>
+    </div>
+    <div class="r-act" style="--ac:#8A5E08">
+      <div class="r-act-img"><img src="assets/act_qafila_1.jpg" alt="وصول القافلة"></div>
+      <div>
+        <div class="r-act-head"><b>🚢 وصول القافلة</b><span class="r-act-pill">٢ كارت · بورصة</span></div>
+        <p>ارمِ الـ ٥ كروت اللي في السوق المفتوح وافتح <strong>٥ كروت جداد</strong> + <strong>اسحب كارت مجاني</strong> من الرزمة المغلقة!</p>
+        <div class="r-act-ex"><b>مثال:</b> السوق كله سلالات مش محتاجها أو منافسك منتظر كارت فيه؟ جدّد السوق كله!</div>
+      </div>
+    </div>
+    <div class="r-act" style="--ac:#C98B10;background:#FFF9EA">
+      <div class="r-act-img"><img src="assets/wild_afandi_1.jpg" alt="جوكر الأفندي"></div>
+      <div>
+        <div class="r-act-head"><b style="color:#8A5E08">👑 جوكر الأفندي</b><span class="r-act-pill" style="background:var(--ink);color:#FFE191">٤ كروت · سلالة حرّة</span></div>
+        <p>كارت بن حرّ (مش بيتحسب حركة) — ينفع بديل عن <strong>أي سلالة بن أو تحويجة</strong> وقت تقفيل أي عقد توريد!</p>
+        <div class="r-act-ex"><b>مثال:</b> عقد «خلطة عماد أفندي» عايز ٥ أنواع مختلفة ومعاك ٤ بس؟ كمّله بالجوكر وخُد ٨ قروش!</div>
+      </div>
+    </div>
+  </div>
+  <div class="r-turn-box">
+    <h3>🎬 مثال لجولة حقيقية بالأرقام</h3>
+    معاك في إيدك: <strong>٢ يمني + ١ تحميصة سريعة + ١ جوكر</strong>. العقد المفتوح: <strong>«تحويجة القهوجي (+٦ قروش)»</strong> محتاج ٢ يمني + ١ حبشي + ١ تحويجة.
+    (١) اسحب <strong>١ حبشي</strong> من السوق + <strong>١ كولومبي</strong> من الرزمة.
+    (٢) العب <strong>«تحميصة سريعة»</strong> فتكسب +٢ سحبة ← اسحب <strong>١ تحويجة</strong> + ١ برازيلي.
+    (٣) اضغط <strong>«قفّل العقد! +٦»</strong> فتدفع (٢ يمني + ١ حبشي + ١ تحويجة) وتحتفظ بالجوكر للدور الجاي!
+  </div>
+</section>
+
 <section class="sec" id="play">
   <div class="sec-h">
     <h2>العب «سوق البن» الآن على المتصفح</h2>
@@ -450,9 +544,24 @@ footer { background:var(--indigo-d); color:var(--burlap); padding:26px 18px; tex
         <button class="btn btn-ind" id="btn3P" type="button">٣ لاعبين</button>
         <button class="btn btn-ind" id="btn4P" type="button">٤ لاعبين</button>
       </div>
-      <div style="display:flex;gap:8px;align-items:center;font-size:.86rem;font-weight:800">
+      <div style="display:flex;gap:8px;align-items:center;font-size:.86rem;font-weight:800;flex-wrap:wrap">
+        <button class="btn btn-card" id="btnQuickRules" type="button" style="padding:6px 12px;font-size:.82rem">📖 دليل الكروت</button>
         <span id="turnBadge" style="background:var(--copper);padding:5px 12px;border-radius:99px">اضغط ابدأ للّعب</span>
         <span id="deckBadge" style="background:rgba(255,255,255,.12);padding:5px 10px;border-radius:99px">الرزمة: 60</span>
+      </div>
+    </div>
+    <div class="quick-rules-drawer" id="quickRulesDrawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <strong style="color:var(--indigo-d);font-size:.94rem">ملخّص سريع: اسحب كرتين + حركة ميناء واحدة (اختياري) + قفّل عقد + حد الإيد ٧ كروت</strong>
+        <button class="btn btn-ind" type="button" style="padding:2px 9px;font-size:.74rem" onclick="document.getElementById('quickRulesDrawer').classList.remove('open')">إغلاق ✕</button>
+      </div>
+      <div class="quick-rules-grid">
+        <div class="qr-it" style="--ac:#9E3B2E"><b>⚓ جمرك الميناء:</b> يسحب كارت عشوائي من المنافس (يرتد لو محمي بدرع).</div>
+        <div class="qr-it" style="--ac:#B5652E"><b>🔥 تحميصة سريعة:</b> +٢ سحبة إضافية فوراً في نفس دورك.</div>
+        <div class="qr-it" style="--ac:#1D3557"><b>🛡️ تثبيت السعر:</b> درع حماية ضد الجمرك لحد دورك الجاي.</div>
+        <div class="qr-it" style="--ac:#4B7A50"><b>🔄 مقايضة التاجر:</b> بادل حتى ٢ كارت من إيدك بـ ٢ من السوق.</div>
+        <div class="qr-it" style="--ac:#8A5E08"><b>🚢 وصول القافلة:</b> بدّل الـ ٥ كروت في السوق + اسحب كارت مجاني.</div>
+        <div class="qr-it" style="--ac:#C98B10"><b>👑 جوكر الأفندي:</b> بديل أي سلالة بن أو تحويجة في العقود.</div>
       </div>
     </div>
     <div class="scoreboard" id="scoreboard"></div>
@@ -2568,6 +2677,9 @@ document.getElementById('btn3P').addEventListener('click', () => startGame(3, fa
 document.getElementById('btn4P').addEventListener('click', () => startGame(4, false));
 document.getElementById('btnEndTurn').addEventListener('click', endTurn);
 document.getElementById('btnConfirmSwap').addEventListener('click', confirmSwap);
+document.getElementById('btnQuickRules').addEventListener('click', () => {
+  document.getElementById('quickRulesDrawer').classList.toggle('open');
+});
 document.getElementById('btnDrawDeck').addEventListener('click', () => {
   if (!G || G.over || G.players[G.cur].bot) return;
   if (G.drawsLeft <= 0) { logMsg('خلصت سحباتك في الدور ده.'); return; }
